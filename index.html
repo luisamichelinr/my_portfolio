@@ -13,7 +13,7 @@
     <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-    <link rel="stylesheet" href="css/style.css?v=20261112-11">
+    <link rel="stylesheet" href="css/style.css?v=20261118-1">
     <!-- Navigation and photo composition adjustments scoped to this version. -->
     <style>
         /* Keep all portfolio sections reachable without crowding the navbar. */
@@ -162,7 +162,7 @@
     <header>
         <nav class="navbar navbar-expand-xxl fixed-top" aria-label="Portfolio sections">
             <div class="container-fluid">
-                <a class="navbar-brand" href="#home" data-luli-touch-trigger>Luísa Michelin Riqueti</a>
+                <a class="navbar-brand" href="#home">Luísa Michelin Riqueti</a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
                     data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false"
                     aria-label="Show portfolio sections">
@@ -179,8 +179,6 @@
                         <a class="nav-link" href="#theater">Theater</a>
                         <a class="nav-link" href="#milestones">Milestones</a>
                         <a class="nav-link" href="#currently-curious">Currently Curious</a>
-                        <button class="nav-link" type="button" data-open-luli-shelf
-                                aria-haspopup="dialog" aria-controls="luli-drawer">Luli's Shelf</button>
                         <a class="nav-link" href="#closing">Closing</a>
                     </div>
                 </div>
@@ -670,11 +668,11 @@
                         <div>
                             <h4 data-recognition-title>UNICEF</h4>
                             <p class="recognition-type" data-recognition-context>International presentation / participation</p>
-                            <a data-recognition-link href="" target="_blank" rel="noopener noreferrer" hidden>Learn more <span aria-hidden="true">↗</span></a>
+                            <a data-recognition-link target="_blank" rel="noopener noreferrer" hidden>Learn more <span aria-hidden="true">↗</span></a>
                         </div>
                     </article>
                 </div>
-                <a class="recognition-archive-link" data-recognition-archive href="" target="_blank" rel="noopener noreferrer" hidden>More recognitions &amp; updates → TeF LinkedIn <span aria-hidden="true">↗</span></a>
+                <a class="recognition-archive-link" data-recognition-archive target="_blank" rel="noopener noreferrer" hidden>More recognitions &amp; updates → TeF LinkedIn <span aria-hidden="true">↗</span></a>
             </section>
 
             <section class="tocando-projects tocando-content-width section-scroll-safe" id="creating-opportunities" aria-labelledby="projects-title">
@@ -726,7 +724,7 @@
 
                 <div class="systems-carousel" data-systems-carousel aria-roledescription="carousel" aria-label="Selected systems projects">
                     <div class="systems-toolbar">
-                        <p class="systems-counter" data-system-counter>01 / 05</p>
+                        <p class="systems-counter" data-system-counter>01 / 04</p>
                         <div class="systems-controls">
                             <button type="button" data-system-previous aria-label="Show previous project"><span aria-hidden="true">&#8592;</span></button>
                             <button type="button" data-system-next aria-label="Show next project"><span aria-hidden="true">&#8594;</span></button>
@@ -842,27 +840,6 @@
 
     </main>
 
-    <div class="luli-drawer-overlay" data-luli-drawer hidden>
-        <section class="luli-drawer" id="luli-drawer" role="dialog" aria-modal="true" aria-labelledby="luli-drawer-title">
-            <header class="luli-drawer-heading">
-                <div>
-                    <h2 id="luli-drawer-title">Luli’s Shelf</h2>
-                </div>
-                <button class="luli-drawer-close" type="button" data-luli-drawer-close aria-label="Close Luli’s Shelf">×</button>
-            </header>
-            <div class="luli-drawer-shelves" data-luli-drawer-items aria-label="Personal memory objects"></div>
-            <article class="luli-drawer-detail" data-luli-drawer-detail aria-live="polite">
-                <div class="luli-drawer-media" data-luli-drawer-media></div>
-                <div>
-                    <p class="luli-drawer-detail-label">A little more about this</p>
-                    <h3 data-luli-drawer-detail-title></h3>
-                    <p data-luli-drawer-detail-memory></p>
-                    <a data-luli-drawer-detail-link href="" target="_blank" rel="noopener noreferrer" hidden></a>
-                </div>
-            </article>
-        </section>
-    </div>
-
     <!-- MEDIA LIBRARY · Replace the contents of a template with an img or video.
          Keep data-media-for unchanged. Captions and controls stay with their component.
          Images outside the first screen should use loading="lazy".
@@ -938,14 +915,10 @@
     </template>
 
     <!-- ROBOTICS · DRAWSE · 8 versions -->
-    <template data-media-for="robotics-programmer-evidence-3">
-        <strong>8 versions</strong><span>DRAWSE version comparison to add.</span>
-    </template>
+    <template data-media-for="robotics-programmer-evidence-3"></template>
 
     <!-- ROBOTICS · DRAWSE · 4 test types -->
-    <template data-media-for="robotics-programmer-evidence-4">
-        <strong>4 test types</strong><span>DRAWSE testing media to add.</span>
-    </template>
+    <template data-media-for="robotics-programmer-evidence-4"></template>
 
     <!-- ROBOTICS · Mentor · Character photograph -->
     <template data-media-for="robotics-mentor-character">
@@ -1079,28 +1052,22 @@
     </template>
 
     <!-- TOCANDO · Prêmio Sonho · Celebration (video) -->
-    <template data-media-for="tocando-premio-sonho-3">
-        <span class="tef-media-placeholder" role="img" aria-label="Prêmio Sonho video to be added">Celebration video to add</span>
-    </template>
+    <template data-media-for="tocando-premio-sonho-3"></template>
 
     <!-- SCHOOL · ACOLHIDA SENAI · STUDENTS TALKING TO STUDENTS. (image) -->
     <template data-media-for="school-acolhida-senai-1">
-        <span role="img" aria-label="Students participating in Acolhida SENAI to be added">STUDENTS TALKING TO STUDENTS. photo to add</span>
+        <img src="img/school-acolhida-students.jpeg" alt="Students participating in a panel discussion on an auditorium stage" loading="lazy" decoding="async" width="1600" height="1204" style="object-fit: contain; object-position: 50% 50%;">
     </template>
 
     <!-- SCHOOL · ACOLHIDA SENAI · ASK US ANYTHING. (image) -->
-    <template data-media-for="school-acolhida-senai-2">
-        <span role="img" aria-label="Acolhida SENAI open question and answer moment to be added">ASK US ANYTHING. photo to add</span>
-    </template>
+    <template data-media-for="school-acolhida-senai-2"></template>
 
     <!-- SCHOOL · ACOLHIDA SENAI · ACOLHIDA IN MOTION. (video) -->
-    <template data-media-for="school-acolhida-senai-3">
-        <span role="img" aria-label="Acolhida SENAI event video to be added">ACOLHIDA IN MOTION. video + poster to add</span>
-    </template>
+    <template data-media-for="school-acolhida-senai-3"></template>
 
     <!-- SCHOOL · WORKSHOP ESCOLA ATIVA · OPPORTUNITIES, SIDE BY SIDE. (image) -->
     <template data-media-for="school-workshop-escola-ativa-1">
-        <span role="img" aria-label="Workshop Escola Ativa presentation to be added">OPPORTUNITIES, SIDE BY SIDE. photo to add</span>
+        <img src="img/school-workshop-presentation.jpeg" alt="Auditorium stage with a projected Workshop Escola Ativa presentation" loading="lazy" decoding="async" width="1600" height="1204" style="object-fit: contain; object-position: 50% 50%;">
     </template>
 
     <!-- SCHOOL · WORKSHOP ESCOLA ATIVA · SUPERINTENDENT VISIT. (image) -->
@@ -1119,44 +1086,30 @@
     </template>
 
     <!-- SCHOOL · SESI MUN · RESTRUCTURING. (image) -->
-    <template data-media-for="school-sesi-mun-2">
-        <span role="img" aria-label="SESI MUN restructuring work to be added">RESTRUCTURING. photo to add</span>
-    </template>
+    <template data-media-for="school-sesi-mun-2"></template>
 
     <!-- SCHOOL · SESI MUN · THE DEBATE. (video) -->
-    <template data-media-for="school-sesi-mun-3">
-        <span role="img" aria-label="SESI MUN debate video to be added">THE DEBATE. video + poster to add</span>
-    </template>
+    <template data-media-for="school-sesi-mun-3"></template>
 
     <!-- SCHOOL · STUDENT COUNCIL · STUDENT REPRESENTATION. (image) -->
     <template data-media-for="school-student-council-1">
-        <span role="img" aria-label="Student Council leadership photograph to be added">STUDENT REPRESENTATION. photo to add</span>
+        <img src="img/school-council-main.jpeg" alt="Students gathered on a stage beneath a projected Cerimônia de Posse title" loading="lazy" decoding="async" width="838" height="713" style="object-fit: contain; object-position: 50% 50%;">
     </template>
 
     <!-- SCHOOL · STUDENT COUNCIL · AUTISM AWARENESS. (image) -->
-    <template data-media-for="school-student-council-2">
-        <span role="img" aria-label="Autism awareness campaign at school to be added">AUTISM AWARENESS. photo to add</span>
-    </template>
+    <template data-media-for="school-student-council-2"></template>
 
     <!-- SCHOOL · STUDENT COUNCIL · DOWN SYNDROME AWARENESS. (image) -->
-    <template data-media-for="school-student-council-3">
-        <span role="img" aria-label="Down syndrome awareness campaign at school to be added">DOWN SYNDROME AWARENESS. photo to add</span>
-    </template>
+    <template data-media-for="school-student-council-3"></template>
 
     <!-- SCHOOL · SCHOOL RADIO · WRITING THE SCHOOL'S VOICE. (image) -->
-    <template data-media-for="school-school-radio-1">
-        <span role="img" aria-label="School Radio script screenshot to be added">WRITING THE SCHOOL'S VOICE. photo to add</span>
-    </template>
+    <template data-media-for="school-school-radio-1"></template>
 
     <!-- SCHOOL · SCHOOL RADIO · ON AIR. (image) -->
-    <template data-media-for="school-school-radio-2">
-        <span role="img" aria-label="School Radio recording or broadcast visual to be added">ON AIR. photo to add</span>
-    </template>
+    <template data-media-for="school-school-radio-2"></template>
 
     <!-- SCHOOL · SCHOOL RADIO · FOUR EDITIONS. (video) -->
-    <template data-media-for="school-school-radio-3">
-        <span role="img" aria-label="School Radio audio or video excerpt to be added">FOUR EDITIONS. video + poster to add</span>
-    </template>
+    <template data-media-for="school-school-radio-3"></template>
 
     <!-- SYSTEMS · PetCarinho · PetCarinho interface or team photo (image) -->
     <template data-media-for="systems-petcarinho-1">
@@ -1201,16 +1154,6 @@
         <video controls playsinline preload="metadata" aria-label="Pé no Estoque demonstration"><source src="img/systems-pe-no-estoque-demo.mp4" type="video/mp4"></video>
     </template>
 
-    <!-- SYSTEMS · Constituere · Constituere Figma or product screens (image) -->
-    <template data-media-for="systems-constituere-1">
-        <span class="systems-media-label">Constituere Figma or product screens</span>
-    </template>
-
-    <!-- SYSTEMS · Constituere · Constituere prototype or demo video (video) -->
-    <template data-media-for="systems-constituere-2">
-        <span class="systems-media-label">Constituere prototype or demo video</span>
-    </template>
-
     <!-- THEATER · Amar dá drama · On stage. (image) -->
     <template data-media-for="theater-shakespeare-1">
         <img src="img/theater-amar-queen-main.jpg" alt="Luísa taking a mirror photograph in costume and stage makeup" loading="lazy" decoding="async" style="object-fit: contain; object-position: 50% 50%;" width="3072" height="4080">
@@ -1222,61 +1165,48 @@
     </template>
 
     <!-- THEATER · Amar dá drama · Rehearsal. (image) -->
-    <template data-media-for="theater-shakespeare-3">
-        Photo to add
-    </template>
+    <template data-media-for="theater-shakespeare-3"></template>
 
     <!-- THEATER · Amar dá drama · Scenography. (image) -->
-    <template data-media-for="theater-shakespeare-4">
-        Photo to add
-    </template>
+    <template data-media-for="theater-shakespeare-4"></template>
 
     <!-- THEATER · Amar dá drama · Characterization. (image) -->
-    <template data-media-for="theater-shakespeare-5">
-        Photo to add
-    </template>
+    <template data-media-for="theater-shakespeare-5"></template>
 
     <!-- THEATER · Amar dá drama · Script. (image) -->
-    <template data-media-for="theater-shakespeare-6">
-        Photo to add
-    </template>
+    <template data-media-for="theater-shakespeare-6"></template>
 
     <!-- THEATER · Amar dá drama · On stage. (video) -->
-    <template data-media-for="theater-shakespeare-7">
-        Video + poster to add
-    </template>
+    <template data-media-for="theater-shakespeare-7"></template>
 
     <!-- THEATER · As Pérolas de Dona Maria · On stage. (image) -->
     <template data-media-for="theater-belas-artes-senai-1">
-        Photo to add
+        <img src="img/theater-dona-maria-main.jpg" alt="Two performers on stage, including Dona Maria holding an umbrella and a colorful bag" loading="lazy" decoding="async" width="1536" height="2048" style="object-fit: contain; object-position: 50% 50%;">
     </template>
 
     <!-- THEATER · As Pérolas de Dona Maria · Backstage. (image) -->
     <template data-media-for="theater-belas-artes-senai-2">
-        Photo to add
+        <img src="img/theater-dona-maria-backstage1.jpeg" alt="Theater participants posing together on steps in the performance space" loading="lazy" decoding="async" width="3454" height="2505" style="object-fit: contain; object-position: 50% 50%;">
     </template>
 
     <!-- THEATER · As Pérolas de Dona Maria · Rehearsal. (image) -->
-    <template data-media-for="theater-belas-artes-senai-3">
-        Photo to add
-    </template>
+    <template data-media-for="theater-belas-artes-senai-3"></template>
 
     <!-- THEATER · As Pérolas de Dona Maria · Cast. (image) -->
     <template data-media-for="theater-belas-artes-senai-4">
-        Photo to add
+        <img src="img/theater-dona-maria-cast.jpg" alt="Two costumed performers acting together on the Belas Artes stage" loading="lazy" decoding="async" width="1536" height="2048" style="object-fit: contain; object-position: 50% 50%;">
     </template>
 
     <!-- THEATER · As Pérolas de Dona Maria · The process. (image) -->
-    <template data-media-for="theater-belas-artes-senai-5">
-        Photo to add
-    </template>
+    <template data-media-for="theater-belas-artes-senai-5"></template>
 
     <!-- THEATER · As Pérolas de Dona Maria · On stage. (video) -->
     <template data-media-for="theater-belas-artes-senai-6">
-        Video + poster to add
+        <a class="youtube-card youtube-card--portrait" data-youtube href="https://youtu.be/QwkorLkMho4" target="_blank" rel="noopener noreferrer" aria-label="Watch As Pérolas de Dona Maria on YouTube (opens in a new tab)"><img src="img/theater-dona-maria-video-poster.jpg" alt="" loading="lazy"><span class="youtube-card-play" aria-hidden="true">▶</span><span class="youtube-card-label"><strong>As Pérolas de Dona Maria</strong><span>Full performance · Original audio in Portuguese</span><span>Watch on YouTube ↗</span></span></a>
     </template>
 
 
+<template data-media-for="theater-belas-artes-senai-8"></template>
     <!-- THEATER · Amar dá drama · With my teacher -->
     <template data-media-for="theater-shakespeare-8">
         <img src="img/theater-amar-my-teacher.jpeg" alt="Theater performers and their teacher together on stage" loading="lazy" decoding="async" width="1200" height="1600" style="object-fit: contain; object-position: 50% 50%;">
@@ -1288,29 +1218,24 @@
     </template>
 
     <!-- MILESTONES · FIRST LEGO League · FLL National Championship video (video) -->
-    <template data-media-for="milestones-fll-national-2022-2">
-        Video + poster to add
-    </template>
+    <template data-media-for="milestones-fll-national-2022-2"></template>
 
     <!-- MILESTONES · FIRST LEGO League · FLL Alliance Challenge photo / document (image) -->
-    <template data-media-for="milestones-fll-alliance-2022-1">
-        Evidence image to add
-    </template>
+    <template data-media-for="milestones-fll-alliance-2022-1"></template>
 
     <!-- MILESTONES · FIRST LEGO League · FLL Alliance Challenge video (video) -->
     <template data-media-for="milestones-fll-alliance-2022-2">
-        <video controls playsinline preload="metadata" aria-label="FLL Alliance Challenge 2022 video"><source src="img/award-fll-alliance-2022-video.mp4" type="video/mp4"></video>
+        <a class="youtube-card" data-youtube href="https://youtu.be/8ECzDsSicUQ" target="_blank" rel="noopener noreferrer" aria-label="Watch the FIRST LEGO League Alliance round on YouTube (opens in a new tab)"><img src="https://i.ytimg.com/vi/8ECzDsSicUQ/hqdefault.jpg" alt="" loading="lazy" onerror="this.hidden=true"><span class="youtube-card-play" aria-hidden="true">▶</span><span class="youtube-card-label"><strong>FIRST LEGO League · Alliance round</strong><span>Original audio in Portuguese</span><span>Watch on YouTube ↗</span></span></a>
     </template>
 
+<template data-media-for="milestones-fll-alliance-2022-3"></template>
     <!-- MILESTONES · FIRST LEGO League · FLL International Championship photo / document (image) -->
     <template data-media-for="milestones-fll-international-2022-1">
         <img src="img/award-fll-international-2022.jpg" alt="The robotics team on stage beneath a Champions Award winner announcement" loading="lazy" decoding="async" style="object-fit: contain; object-position: 50% 50%;" width="750" height="500">
     </template>
 
     <!-- MILESTONES · FIRST LEGO League · FLL International Championship video (video) -->
-    <template data-media-for="milestones-fll-international-2022-2">
-        Video + poster to add
-    </template>
+    <template data-media-for="milestones-fll-international-2022-2"></template>
 
     <!-- MILESTONES · Robot Performance Champion · SESI FLL Robotics Tournament · Robot Performance Championship photo / document (image) -->
     <template data-media-for="milestones-robot-performance-2023-1">
@@ -1318,9 +1243,7 @@
     </template>
 
     <!-- MILESTONES · Robot Performance Champion · SESI FLL Robotics Tournament · Robot Performance Championship video (video) -->
-    <template data-media-for="milestones-robot-performance-2023-2">
-        Video + poster to add
-    </template>
+    <template data-media-for="milestones-robot-performance-2023-2"></template>
 
     <!-- MILESTONES · Brazilian Astronomy and Astronautics Olympiad (OBA) · OBA Gold Medal photo / document (image) -->
     <template data-media-for="milestones-oba-2023-1">
@@ -1328,9 +1251,7 @@
     </template>
 
     <!-- MILESTONES · Brazilian Astronomy and Astronautics Olympiad (OBA) · OBA Gold Medal video (video) -->
-    <template data-media-for="milestones-oba-2023-2">
-        Video + poster to add
-    </template>
+    <template data-media-for="milestones-oba-2023-2"></template>
 
     <!-- MILESTONES · IJB Essay Contest · IJB Essay Contest photo / document (image) -->
     <template data-media-for="milestones-ijb-2023-1">
@@ -1348,19 +1269,13 @@
     </template>
 
     <!-- MILESTONES · International Kangaroo Mathematics Contest · Kangaroo Mathematics Bronze Medals video (video) -->
-    <template data-media-for="milestones-kangaroo-2024-2">
-        Video + poster to add
-    </template>
+    <template data-media-for="milestones-kangaroo-2024-2"></template>
 
     <!-- MILESTONES · International Kangaroo Mathematics Contest · Kangaroo Mathematics Bronze Medals photo / document (image) -->
-    <template data-media-for="milestones-kangaroo-2025-1">
-        Evidence image to add
-    </template>
+    <template data-media-for="milestones-kangaroo-2025-1"></template>
 
     <!-- MILESTONES · International Kangaroo Mathematics Contest · Kangaroo Mathematics Bronze Medals video (video) -->
-    <template data-media-for="milestones-kangaroo-2025-2">
-        Video + poster to add
-    </template>
+    <template data-media-for="milestones-kangaroo-2025-2"></template>
 
     <!-- MILESTONES · International Olympiad Mathématiques Sans Frontières · Brazilian Selection · Mathématiques Sans Frontières Silver Medal photo / document (image) -->
     <!-- Pending: award-msf-2023.jpg documents a separate 2023 bronze medal; keep the 2025 evidence slot unfilled. -->
@@ -1369,9 +1284,7 @@
     </template>
 
     <!-- MILESTONES · International Olympiad Mathématiques Sans Frontières · Brazilian Selection · Mathématiques Sans Frontières Silver Medal video (video) -->
-    <template data-media-for="milestones-msf-2025-2">
-        Video + poster to add
-    </template>
+    <template data-media-for="milestones-msf-2025-2"></template>
 
     <!-- MILESTONES · SENAI Ideas Challenge ON · Ideas Challenge ON photo / document (image) -->
     <template data-media-for="milestones-ideas-on-2025-1">
@@ -1379,9 +1292,7 @@
     </template>
 
     <!-- MILESTONES · SENAI Ideas Challenge ON · Ideas Challenge ON video (video) -->
-    <template data-media-for="milestones-ideas-on-2025-2">
-        Video + poster to add
-    </template>
+    <template data-media-for="milestones-ideas-on-2025-2"></template>
 
     <!-- MILESTONES · Desafio de Ideias Presencial · Desafio de Ideias Presencial photo / document (image) -->
     <template data-media-for="milestones-ideas-presencial-2025-1">
@@ -1390,53 +1301,14 @@
 
     <!-- MILESTONES · Desafio de Ideias Presencial · Desafio de Ideias Presencial video (video) -->
     <template data-media-for="milestones-ideas-presencial-2025-2">
-        Video + poster to add
+        <img src="img/award-ideas-presencial-2025 (2).jpg" alt="Participants holding certificates on a stage beside SENAI banners" loading="lazy" decoding="async" width="4000" height="1800" style="object-fit: contain; object-position: 50% 50%;">
     </template>
 
     <!-- MILESTONES · OLITEF · National Treasury Olympiad · OLITEF recognition photo / document (image) -->
-    <template data-media-for="milestones-olitef-2025-1">
-        Evidence image to add
-    </template>
+    <template data-media-for="milestones-olitef-2025-1"></template>
 
     <!-- MILESTONES · OLITEF · National Treasury Olympiad · OLITEF recognition video (video) -->
-    <template data-media-for="milestones-olitef-2025-2">
-        Video + poster to add
-    </template>
-
-    <!-- SHELF · Tracinha · Handwritten note or childhood reading photograph (image) -->
-    <template data-media-for="shelf-tracinha-1">
-        <div class="luli-drawer-media-placeholder" role="img" aria-label="Handwritten note or childhood reading photograph">Tracinha media to add</div>
-    </template>
-
-    <!-- SHELF · Grandpa &amp; me · Luísa and her grandfather assembling a princess puzzle (image) -->
-    <template data-media-for="shelf-grandpa-puzzle-1">
-        <img style="object-fit: contain;" src="img/grandpa.JPG" alt="Luísa and her grandfather assembling a princess puzzle" loading="lazy" width="3264" height="2448">
-    </template>
-
-    <!-- SHELF · Crostoli · Crostoli family tradition photograph (image) -->
-    <template data-media-for="shelf-crostoli-1">
-        <div class="luli-drawer-media-placeholder" role="img" aria-label="Crostoli family tradition photograph">Crostoli media to add</div>
-    </template>
-
-    <!-- SHELF · Copacabana. In jeans. · Luísa visiting Copacabana during a robotics trip (image) -->
-    <template data-media-for="shelf-copacabana-jeans-1">
-        <img src="img/shelf-copacabana-jeans.jpg" alt="Luísa and robotics teammates posing together on the Copacabana promenade" loading="lazy" decoding="async" style="object-fit: contain; object-position: 50% 50%;" width="1600" height="900">
-    </template>
-
-    <!-- SHELF · Languages · Language notebook or vocabulary cards (image) -->
-    <template data-media-for="shelf-languages-1">
-        <div class="luli-drawer-media-placeholder" role="img" aria-label="Language notebook or vocabulary cards">Languages media to add</div>
-    </template>
-
-    <!-- SHELF · Why pink? · Luísa's mother and godmother at her third birthday (image) -->
-    <template data-media-for="shelf-why-pink-1">
-        <img style="object-fit: contain;" src="img/women.JPG" alt="Luísa's mother and godmother at her third birthday" loading="lazy" width="3264" height="2448">
-    </template>
-
-    <!-- SHELF · The Golden Trio · Luísa, Raquel, and Sarah together at robotics (image) -->
-    <template data-media-for="shelf-golden-trio-1">
-        <img src="img/robotics-golden-trio.jpeg" alt="Luísa, Sarah and Raquel posing together in their robotics shirts" loading="lazy" decoding="async" style="object-fit: contain; object-position: 50% 50%;" width="1080" height="1077">
-    </template>
+    <template data-media-for="milestones-olitef-2025-2"></template>
 
     <!-- CLOSING · Personal photograph 1 -->
     <template data-media-for="closing-1">
@@ -1463,7 +1335,31 @@
         <img src="img/closing-sp.jpeg" alt="View from a balcony over trees, tiled roofs and neighboring buildings" loading="lazy" decoding="async" width="575" height="1280" style="object-fit: cover; object-position: 50% 55%;">
     </template>
 
-<script src="js/script.js?v=20261112-11" onerror="clearTimeout(window.introFallback); document.documentElement.classList.remove('intro-pending')"></script>
+    <template data-media-for="school-workshop-escola-ativa-4">
+        <img src="img/school-workshop-presentation1.jpeg" alt="Students seated on a stage beneath a presentation about youth participation" loading="lazy" decoding="async" width="1600" height="900" style="object-fit: contain; object-position: 50% 50%;">
+    </template>
+
+    <template data-media-for="school-sesi-mun-4">
+        <img src="img/school-mun-simulation.jpeg" alt="Students seated around classroom tables during a Model United Nations simulation" loading="lazy" decoding="async" width="1280" height="960" style="object-fit: contain; object-position: 50% 50%;">
+    </template>
+
+    <template data-media-for="school-sesi-mun-5">
+        <img src="img/school-mun-simulation-together.jpeg" alt="Participants posing together in a classroom after a Model United Nations simulation" loading="lazy" decoding="async" width="1280" height="960" style="object-fit: contain; object-position: 50% 50%;">
+    </template>
+
+    <template data-media-for="milestones-ideas-presencial-2025-3">
+        <img src="img/award-ideas-presencial-2025-presentation.jpg" alt="A speaker presenting Pé no Estoque to an auditorium audience" loading="lazy" decoding="async" width="4000" height="1800" style="object-fit: contain; object-position: 50% 50%;">
+    </template>
+
+    <template data-media-for="theater-belas-artes-senai-7">
+        <img src="img/theater-dona-maria-backstage2.jpg" alt="Theater participants gathered together on steps after their production" loading="lazy" decoding="async" width="2048" height="1536" style="object-fit: contain; object-position: 50% 50%;">
+    </template>
+
+    <template data-media-for="systems-maia-4">
+        <video controls playsinline preload="metadata" poster="img/systems-maia-presentation-poster.jpg" aria-label="MAIA Vaga Certa presentation"><source src="img/systems-maia-presentation.mp4" type="video/mp4"></video>
+    </template>
+
+<script src="js/script.js?v=20261118-1" onerror="clearTimeout(window.introFallback); document.documentElement.classList.remove('intro-pending')"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
     integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
     crossorigin="anonymous"></script>
