@@ -476,7 +476,7 @@ function portfolioMediaSlug(value) {
 function syncPortfolioMediaKind(media) {
   const content = portfolioMediaTemplates.get(media.mediaKey)?.content;
   const previousType = media.type;
-  if (content?.querySelector("video")) media.type = "video";
+  if (content?.querySelector("video, iframe, a[data-youtube]")) media.type = "video";
   else if (content?.querySelector("img")) media.type = "image";
   // Keep generated evidence labels consistent when a video slot receives a document.
   if (previousType === "video" && media.type === "image" && media.shortCaption?.endsWith(" video")) {
@@ -490,7 +490,7 @@ function bindPortfolioMedia(items, group) {
   }));
 }
 function hasPortfolioMedia(media) {
-  return Boolean(portfolioMediaTemplates.get(media?.mediaKey)?.content.querySelector("img, video"));
+  return Boolean(portfolioMediaTemplates.get(media?.mediaKey)?.content.querySelector("img, video, iframe, a[data-youtube]"));
 }
 function clonePortfolioMedia(media, thumbnail = false) {
   const template = portfolioMediaTemplates.get(media?.mediaKey);
@@ -500,7 +500,8 @@ function clonePortfolioMedia(media, thumbnail = false) {
     placeholder.textContent = media?.label || media?.alt || "Media to add";
     fragment.append(placeholder);
   }
-  if (!fragment.querySelector("img, video")) {
+  const isObrSlot = media?.mediaKey?.startsWith("robotics-mentor-") || media?.mediaKey === "robotics-timeline-6";
+  if (!fragment.querySelector("img, video") && !isObrSlot) {
     fragment.querySelectorAll("*").forEach(element => {
       if (!element.children.length && /to (?:be )?add(?:ed)?|placeholder|^logo$/i.test(element.textContent)) {
         element.setAttribute("aria-label", (element.getAttribute("aria-label") || element.textContent).replace(/\s*to (?:be )?add(?:ed)?\.?/gi, "") + " — media unavailable");
@@ -508,9 +509,15 @@ function clonePortfolioMedia(media, thumbnail = false) {
       }
     });
   }
-  const video = fragment.querySelector("video");
+  const youtubeLink = fragment.querySelector("a[data-youtube]");
+  if (thumbnail && youtubeLink) {
+    const poster = youtubeLink.querySelector("img")?.cloneNode(true) || document.createElement("span");
+    if (poster.tagName === "SPAN") poster.textContent = "Video";
+    youtubeLink.replaceWith(poster);
+  }
+  const video = fragment.querySelector("video, iframe");
   if (thumbnail && video) {
-    const poster = video.getAttribute("poster");
+    const poster = video.getAttribute("poster") || video.dataset.poster;
     if (poster) {
       const image = document.createElement("img");
       image.src = poster;
@@ -585,6 +592,7 @@ const roboticsStates = [
       }
     ],
     "links": [
+      { "label": "SESI project publication", "url": "https://static.portaldaindustria.com.br/media/filer_public/ba/2d/ba2d9c09-aba9-4602-bd6d-65a1e0828443/id_241194_caderno_de_resumos_festival_sesi_de_robotica_2022_web.pdf" }
     ]
   },
   {
@@ -787,7 +795,8 @@ document.querySelectorAll("[data-robotics-selector]").forEach((selector) => {
     fields.problemLabel.textContent = state.problemLabel;
     fields.solution.textContent = state.solution;
     fields.solutionLabel.textContent = state.solutionLabel;
-    fields.evidence.replaceChildren(...state.evidence.map((evidence) => {
+    const availableEvidence = state.role === "Mentor" ? state.evidence : state.evidence.filter(hasPortfolioMedia);
+    fields.evidence.replaceChildren(...availableEvidence.map((evidence) => {
       const card = document.createElement("button");
       const label = document.createElement("strong");
       card.type = "button";
@@ -804,6 +813,7 @@ document.querySelectorAll("[data-robotics-selector]").forEach((selector) => {
       card.addEventListener("click", showEvidence);
       return card;
     }));
+    fields.projectPhoto.hidden = state.role !== "Mentor" && !hasPortfolioMedia(state.defaultPreview);
     renderProjectPreview(state.defaultPreview);
     fields.links.replaceChildren(...state.links.map((link) => {
       if (link.url) {
@@ -1063,6 +1073,7 @@ const tocandoData = {
 };
 
 bindPortfolioMedia(tocandoData.projects, "tocando");
+tocandoData.projects.forEach(item => { item.media = item.media.filter(hasPortfolioMedia); });
 
 function configureOptionalLink(link, url) {
   if (!link) return;
@@ -1110,11 +1121,7 @@ if (tocandoLinks) {
       link.textContent = `${item.label} ↗`;
       return link;
     }
-    const placeholder = document.createElement("span");
-    placeholder.className = "tocando-link-placeholder";
-    placeholder.textContent = `${item.label} ↗`;
-    placeholder.title = `Add the official ${item.label} URL in tocandoData`;
-    return placeholder;
+    return document.createDocumentFragment();
   }));
 }
 
@@ -1213,6 +1220,9 @@ if (tefProjectCarousel) {
   function renderMedia() {
     const project = tocandoData.projects[projectIndex];
     const media = project.media[mediaIndex];
+    mainMedia.parentElement.hidden = !media;
+    thumbnails.hidden = project.media.length < 2;
+    if (!media) { mainMedia.replaceChildren(); thumbnails.replaceChildren(); return; }
     mainMedia.replaceChildren(createTefMedia(media));
     const caption = document.createElement("figcaption");
     caption.textContent = media.shortCaption;
@@ -1353,8 +1363,14 @@ const schoolVoiceData = {
           "alt": "Mini MUN simulation during Workshop Escola Ativa",
           "title": "SHOWING, NOT EXPLAINING.",
           "shortCaption": "Mini MUN simulation."
-        }
-      ],
+        },
+      {
+        "type": "image",
+        "alt": "Workshop Escola Ativa stage presentation",
+        "title": "PRESENTATION.",
+        "shortCaption": ""
+      }
+    ],
       "links": []
     },
     {
@@ -1384,8 +1400,20 @@ const schoolVoiceData = {
           "alt": "SESI MUN debate video",
           "title": "THE DEBATE.",
           "shortCaption": "Debate in progress."
-        }
-      ],
+        },
+      {
+        "type": "image",
+        "alt": "Model United Nations simulation",
+        "title": "SIMULATION.",
+        "shortCaption": ""
+      },
+      {
+        "type": "image",
+        "alt": "Model United Nations participants together",
+        "title": "TOGETHER.",
+        "shortCaption": ""
+      }
+    ],
       "links": []
     },
     {
@@ -1458,6 +1486,7 @@ const schoolVoiceData = {
 };
 
 bindPortfolioMedia(schoolVoiceData.projects, "school");
+schoolVoiceData.projects.forEach(item => { item.media = item.media.filter(hasPortfolioMedia); });
 
 const questionChat = document.querySelector("[data-question-chat]");
 const questionMessages = document.querySelector("[data-question-messages]");
@@ -1564,6 +1593,44 @@ if (schoolCarousel) {
   const next = schoolCarousel.querySelector("[data-school-next]");
   let schoolProjectIndex = 0;
 
+
+  function renderSchoolGallery(project) {
+    mediaGrid.querySelectorAll("video").forEach(video => video.pause());
+    const availableIndex = project.media.findIndex(hasPortfolioMedia);
+    mediaGrid.classList.toggle("is-gallery", availableIndex >= 0);
+    mediaGrid.hidden = availableIndex < 0;
+    if (availableIndex < 0) {
+      mediaGrid.replaceChildren();
+      return;
+    }
+    const main = document.createElement("div");
+    main.className = "school-gallery-main";
+    const thumbnails = document.createElement("div");
+    thumbnails.className = "school-gallery-thumbnails";
+    thumbnails.setAttribute("role", "group");
+    thumbnails.setAttribute("aria-label", project.title + " media");
+    function selectMedia(index) {
+      main.querySelectorAll("video").forEach(video => video.pause());
+      main.replaceChildren(createSchoolMediaItem(project.media[index], 0));
+      thumbnails.querySelectorAll("button").forEach((button, buttonIndex) => {
+        button.setAttribute("aria-pressed", String(buttonIndex === index));
+      });
+    }
+    if (project.media.length > 1) {
+      project.media.forEach((media, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.setAttribute("aria-label", "Show " + media.title);
+        if (hasPortfolioMedia(media)) button.append(clonePortfolioMedia(media, true));
+        else button.textContent = media.title;
+        button.addEventListener("click", () => selectMedia(index));
+        thumbnails.append(button);
+      });
+    }
+    mediaGrid.replaceChildren(main, thumbnails);
+    selectMedia(availableIndex);
+  }
+
   function renderSchoolProject(announce = false) {
     const project = schoolVoiceData.projects[schoolProjectIndex];
     counter.textContent = `${String(schoolProjectIndex + 1).padStart(2, "0")} / ${String(schoolVoiceData.projects.length).padStart(2, "0")}`;
@@ -1571,7 +1638,7 @@ if (schoolCarousel) {
     title.textContent = project.title;
     subtitle.textContent = project.subtitle;
     mediaGrid.setAttribute("aria-label", `${project.title} media`);
-    mediaGrid.replaceChildren(...project.media.map(createSchoolMediaItem));
+    renderSchoolGallery(project);
     impactPills.replaceChildren(...project.impactPills.map((pill) => {
       const item = document.createElement("li");
       item.textContent = pill;
@@ -1697,7 +1764,12 @@ const systemsProjects = [
         "alt": "MAIA pitch video",
         "label": "MAIA pitch video"
       },
-      {"type":"image","alt":"MAIA pitch photograph","label":"Pitch photograph"}
+      {"type":"image","alt":"MAIA pitch photograph","label":"Pitch photograph"},
+      {
+        "type": "video",
+        "alt": "MAIA Vaga Certa presentation",
+        "label": "MAIA presentation video"
+      }
     ],
     "links": [
     ]
@@ -1733,44 +1805,11 @@ const systemsProjects = [
     ],
     "links": [
     ]
-  },
-  {
-    "id": "constituere",
-    "title": "Constituere",
-    "descriptor": "A management system for law offices.",
-    "context": "Technical course · Capstone project",
-    "problem": "When we were planning our final project, I thought about how my mom had to manage clients, legal cases, appointments, and payments. I wanted to create something that could make those tasks easier for her, and that's how we started developing a system for law offices.",
-    "solution": "For our final SENAI project, we developed Constituere, a management system for law offices. Our system connects client and case management with scheduling and payment features, including integrations with Google Calendar and payment APIs.",
-    "roles": [
-
-    ],
-    "result": "",
-    "technologies": [
-      "Python",
-      "Flask",
-      "React",
-      "Firebird",
-      "APIs"
-    ],
-    "media": [
-      {
-        "type": "image",
-        "alt": "Constituere product screens",
-        "label": "Constituere Figma or product screens"
-      },
-      {
-        "type": "video",
-        "alt": "Constituere product demo",
-        "label": "Constituere prototype or demo video"
-      }
-    ],
-    "awardBadge": "",
-    "links": [
-    ]
   }
 ];
 
 bindPortfolioMedia(systemsProjects, "systems");
+systemsProjects.forEach(item => { item.media = item.media.filter(hasPortfolioMedia); });
 
 const systemsCarousel = document.querySelector("[data-systems-carousel]");
 if (systemsCarousel) {
@@ -1844,6 +1883,8 @@ if (systemsCarousel) {
     const main = document.createElement("div");
     main.className = "systems-main-media";
     const available = project.media.map((media, index) => ({ media, index })).filter(({ media }) => hasPortfolioMedia(media));
+    mediaArea.hidden = available.length === 0;
+    if (!available.length) { mediaArea.replaceChildren(); return; }
     const thumbnails = document.createElement("div");
     thumbnails.className = "systems-thumbnails";
     thumbnails.setAttribute("role", "group");
@@ -2084,15 +2125,22 @@ const theaterProductions = [
       },
       {
         "type": "video",
-        "alt": "As Pérolas de Dona Maria video",
-        "title": "On stage.",
-        "caption": "Optional video to add."
+        "alt": "As Pérolas de Dona Maria full performance",
+        "title": "Full performance",
+        "caption": "Original audio in Portuguese"
+      },
+      {
+        "type": "image",
+        "alt": "Belas Artes participants together",
+        "title": "Backstage.",
+        "caption": ""
       }
     ]
   }
 ];
 
 bindPortfolioMedia(theaterProductions, "theater");
+theaterProductions.forEach(item => { item.media = item.media.filter(hasPortfolioMedia); });
 
 const theaterCarousel = document.querySelector("[data-theater-carousel]");
 if (theaterCarousel) {
@@ -2114,7 +2162,7 @@ if (theaterCarousel) {
 
   function buildTheaterVisual(media, isMain = false) {
     const fragment = clonePortfolioMedia(media, !isMain);
-    const asset = fragment.querySelector("img, video");
+    const asset = fragment.querySelector("a[data-youtube], img, video, iframe");
     if (asset && isMain) return asset;
     if (asset?.tagName === "IMG") {
       asset.style.removeProperty("object-fit");
@@ -2129,6 +2177,8 @@ if (theaterCarousel) {
   function renderMainMedia() {
     const production = theaterProductions[productionIndex];
     const media = production.media[mediaIndex];
+    mainMedia.parentElement.hidden = !media;
+    if (!media) { mainMedia.replaceChildren(); thumbnails.replaceChildren(); return; }
     const visual = buildTheaterVisual(media, true);
     const caption = document.createElement("figcaption");
     const captionTitle = document.createElement("strong");
@@ -2137,7 +2187,13 @@ if (theaterCarousel) {
     captionCopy.textContent = media.caption;
     captionCopy.hidden = /\bto add\.?$/i.test(media.caption);
     caption.append(captionTitle, captionCopy);
-    mainMedia.replaceChildren(visual, caption);
+    if (visual.matches("a[data-youtube]")) {
+      mainMedia.classList.add("has-youtube");
+      mainMedia.replaceChildren(visual);
+    } else {
+      mainMedia.classList.remove("has-youtube");
+      mainMedia.replaceChildren(visual, caption);
+    }
     thumbnails.querySelectorAll("button").forEach((button, index) => button.setAttribute("aria-current", String(index === mediaIndex)));
   }
 
@@ -2158,6 +2214,7 @@ if (theaterCarousel) {
       item.textContent = itemText;
       return item;
     }));
+    thumbnails.hidden = production.media.length < 2;
     thumbnails.style.setProperty("--theater-thumbnail-count", production.media.length);
     thumbnails.replaceChildren(...production.media.map((media, index) => {
       const button = document.createElement("button");
@@ -2229,14 +2286,14 @@ const recognitionMilestones = [
     shortTitle: "FIRST LEGO League", fullTitle: "FIRST LEGO League", result: "International Champion",
     ranking: "", scope: "International",
     media: awardMediaSlots("FLL International Championship"),
-    links: awardLinkSlots(["Official result", "News article", "Watch video"])
+    links: [{ label: "Municipal recognition", url: "https://sapl.birigui.sp.leg.br/media/sapl/public/materialegislativa/2022/33776/2761-2022.pdf" }]
   },
   {
     id: "robot-performance-2023", year: "2023", category: "Robotics",
     shortTitle: "Robot Performance", fullTitle: "Robot Performance Champion · SESI FLL Robotics Tournament", result: "Champion",
     ranking: "", scope: "Tournament",
     media: awardMediaSlots("Robot Performance Championship"),
-    links: awardLinkSlots(["Official result", "School article", "Watch video"])
+    links: [{ label: "SESI report", url: "https://birigui.sesisp.org.br/noticia/alunos-de-birigui-conquistam-duas-premiacoes-no-festival-sesi-de-robotica-2023" }]
   },
   {
     id: "oba-2023", year: "2023", category: "Science",
@@ -2286,7 +2343,7 @@ const recognitionMilestones = [
     id: "ideas-presencial-2025", year: "2025", category: "Tech",
     shortTitle: "Desafio de Ideias Presencial", fullTitle: "Desafio de Ideias Presencial", result: "1st Place",
     ranking: "", scope: "",
-    media: awardMediaSlots("Desafio de Ideias Presencial"),
+    media: [...awardMediaSlots("Desafio de Ideias Presencial"), { type: "image", alt: "Pé no Estoque presentation", shortCaption: "Presentation" }],
     links: awardLinkSlots(["Official result", "News article", "Related project"])
   },
   {
@@ -2299,6 +2356,7 @@ const recognitionMilestones = [
 ];
 
 bindPortfolioMedia(recognitionMilestones, "milestones");
+recognitionMilestones.forEach(item => { item.media = item.media.filter(hasPortfolioMedia); });
 
 const awardsTimeline = document.querySelector("[data-awards-timeline]");
 if (awardsTimeline) {
@@ -2309,9 +2367,9 @@ if (awardsTimeline) {
     const visual = document.createElement("div");
     visual.className = main ? "award-evidence-main-visual" : "award-evidence-thumb-visual";
     const fragment = clonePortfolioMedia(media, !main);
-    visual.classList.toggle("is-placeholder", !fragment.querySelector("img, video"));
+    visual.classList.toggle("is-placeholder", !fragment.querySelector("img, video, iframe"));
     visual.append(fragment);
-    if (media.type === "video" && !visual.querySelector("video")) {
+    if (media.type === "video" && !main) {
       const play = document.createElement("span");
       play.className = "award-evidence-play";
       play.setAttribute("aria-hidden", "true");
@@ -2326,7 +2384,11 @@ if (awardsTimeline) {
     const main = panel.querySelector("[data-award-main-media]");
     const caption = document.createElement("figcaption");
     caption.textContent = media.shortCaption;
-    main.replaceChildren(createAwardMediaVisual(media, true), caption);
+    const visual = createAwardMediaVisual(media, true);
+    const youtubeLink = visual.querySelector("a[data-youtube]");
+    main.classList.toggle("has-youtube", Boolean(youtubeLink));
+    if (youtubeLink) main.replaceChildren(visual);
+    else main.replaceChildren(visual, caption);
     panel.querySelectorAll("[data-award-media-index]").forEach((button) => {
       button.setAttribute("aria-current", String(Number(button.dataset.awardMediaIndex) === mediaIndex));
     });
@@ -2341,6 +2403,7 @@ if (awardsTimeline) {
     panel.setAttribute("aria-hidden", "true");
     panel.inert = true;
     panel.querySelectorAll("video").forEach((video) => video.pause());
+    panel.querySelectorAll("iframe").forEach((iframe) => iframe.remove());
     if (expandedEntry === entry) expandedEntry = null;
   }
 
@@ -2353,7 +2416,7 @@ if (awardsTimeline) {
     panel.setAttribute("aria-hidden", "false");
     panel.inert = false;
     expandedEntry = entry;
-    renderAwardMainMedia(panel, milestone, Math.max(0, milestone.media.findIndex(hasPortfolioMedia)));
+    if (milestone.media.length) renderAwardMainMedia(panel, milestone, 0);
   }
 
   timelineYears.forEach((year) => {
@@ -2414,6 +2477,8 @@ if (awardsTimeline) {
       thumbnails.className = "award-evidence-thumbnails";
       thumbnails.setAttribute("aria-label", "Choose evidence media for " + milestone.shortTitle);
 
+      gallery.hidden = milestone.media.length === 0;
+      thumbnails.hidden = milestone.media.length < 2;
       milestone.media.slice(0, 4).forEach((media, mediaIndex) => {
         const thumbnail = document.createElement("button");
         thumbnail.type = "button";
@@ -2442,12 +2507,6 @@ if (awardsTimeline) {
           anchor.textContent = link.label + " ↗";
           anchor.setAttribute("aria-label", link.label + " for " + milestone.shortTitle + " in a new tab");
           links.append(anchor);
-        } else {
-          const placeholder = document.createElement("span");
-          placeholder.className = "award-evidence-link-placeholder";
-          placeholder.textContent = link.label + " ↗";
-          placeholder.title = "Add this URL in recognitionMilestones";
-          links.append(placeholder);
         }
       });
       evidence.append(evidenceTitle, metadata, links);
@@ -2615,14 +2674,7 @@ if (portfolioFooterLinks) {
   ];
 
   footerLinks.forEach((item) => {
-    if (!item.value) {
-      const placeholder = document.createElement("span");
-      placeholder.className = "portfolio-footer-link-placeholder";
-      placeholder.textContent = item.label;
-      placeholder.setAttribute("aria-label", `${item.label.replace(" ↗", "")} link to configure`);
-      portfolioFooterLinks.append(placeholder);
-      return;
-    }
+    if (!item.value) return;
     const link = document.createElement("a");
     link.href = item.email && !item.value.startsWith("mailto:") ? `mailto:${item.value}` : item.value;
     link.textContent = item.label;
@@ -2637,276 +2689,3 @@ if (portfolioFooterLinks) {
 if (portfolioFooterIdentity) {
   portfolioFooterIdentity.textContent = `Luísa Michelin Riqueti · ${portfolioFooter.year}`;
 }
-
-// Luli's Shelf text. Photos and videos are edited in the shelf templates in index.html.
-const luliDrawerItems = [
-  {
-    "id": "tracinha",
-    "title": "Tracinha",
-    "objectType": "book",
-    "shortMemory": "My mom taught me to read and write, and she still calls me tracinha. It's a nickname that has stayed with me for years.",
-    "media": [
-      {
-        "type": "image",
-        "alt": "Handwritten note or childhood reading photograph"
-      }
-    ],
-    "link": ""
-  },
-  {
-    "id": "grandpa-puzzle",
-    "title": "Grandpa & me",
-    "objectType": "puzzle",
-    "shortMemory": "When I was around six, I used to assemble princess puzzles with my grandfather at the dining table.",
-    "media": [
-      {
-        "type": "image",
-        "alt": "Luísa and her grandfather assembling a princess puzzle"
-      }
-    ],
-    "link": ""
-  },
-  {
-    "id": "crostoli",
-    "title": "Crostoli",
-    "objectType": "recipe",
-    "shortMemory": "",
-    "media": [
-      {
-        "type": "image",
-        "alt": "Crostoli family tradition photograph"
-      }
-    ],
-    "link": "",
-    "published": false
-  },
-  {
-    "id": "copacabana-jeans",
-    "title": "Copacabana. In jeans.",
-    "objectType": "postcard",
-    "shortMemory": "I went to Copacabana in jeans during a robotics trip. I still have the photo.",
-    "media": [
-      {
-        "type": "image",
-        "alt": "Luísa visiting Copacabana during a robotics trip"
-      }
-    ],
-    "link": ""
-  },
-  {
-    "id": "languages",
-    "title": "Languages",
-    "objectType": "notebook",
-    "shortMemory": "Italian, French, Spanish, and Mandarin are all languages I want to learn. I keep finding more that interest me.",
-    "media": [
-      {
-        "type": "image",
-        "alt": "Language notebook or vocabulary cards"
-      }
-    ],
-    "link": ""
-  },
-  {
-    "id": "why-pink",
-    "title": "Why pink?",
-    "objectType": "pink",
-    "shortMemory": "My godmother filled my childhood with pink. I never really stopped liking it.",
-    "media": [
-      {
-        "type": "image",
-        "alt": "Luísa's mother and godmother at her third birthday"
-      }
-    ],
-    "link": ""
-  },
-  {
-    "id": "golden-trio",
-    "title": "The Golden Trio",
-    "objectType": "trio",
-    "shortMemory": "Raquel, Sarah, and me. Robotics is where our Golden Trio began.",
-    "media": [
-      {
-        "type": "image",
-        "alt": "Luísa, Raquel, and Sarah together at robotics"
-      }
-    ],
-    "link": ""
-  }
-];
-
-bindPortfolioMedia(luliDrawerItems.filter(item => item.published !== false), "shelf");
-
-const luliDrawerOverlay = document.querySelector("[data-luli-drawer]");
-const luliDrawer = luliDrawerOverlay?.querySelector(".luli-drawer");
-const luliDrawerClose = document.querySelector("[data-luli-drawer-close]");
-const luliDrawerItemsContainer = document.querySelector("[data-luli-drawer-items]");
-const luliDrawerDetail = document.querySelector("[data-luli-drawer-detail]");
-const luliDrawerMedia = document.querySelector("[data-luli-drawer-media]");
-const luliDrawerDetailTitle = document.querySelector("[data-luli-drawer-detail-title]");
-const luliDrawerDetailMemory = document.querySelector("[data-luli-drawer-detail-memory]");
-const luliDrawerDetailLink = document.querySelector("[data-luli-drawer-detail-link]");
-const luliTouchTrigger = document.querySelector("[data-luli-touch-trigger]");
-const luliShelfNavButton = document.querySelector("[data-open-luli-shelf]");
-const luliPageRegions = [document.querySelector("header"), document.querySelector("main")].filter(Boolean);
-let luliDrawerOpen = false;
-let luliDrawerPreviousFocus = null;
-let luliSequenceIndex = 0;
-let luliSequenceTimer = 0;
-let luliTapCount = 0;
-let luliTapTimer = 0;
-let luliSuppressTriggerClick = false;
-
-function createLuliObjectVisual(type) {
-  const visual = document.createElement("span");
-  visual.className = `luli-object-visual luli-object-${type}`;
-  visual.setAttribute("aria-hidden", "true");
-  if (type === "trio") {
-    visual.append(document.createElement("i"), document.createElement("i"), document.createElement("i"));
-  }
-  return visual;
-}
-
-function renderLuliDrawerDetail(item) {
-  if (!luliDrawerMedia || !luliDrawerDetailTitle || !luliDrawerDetailMemory || !luliDrawerDetailLink) return;
-  luliDrawerMedia.replaceChildren();
-  const media = item.media.find(entry => portfolioMediaTemplates.get(entry.mediaKey)?.content.querySelector("img, video")) || item.media[0];
-  luliDrawerMedia.append(clonePortfolioMedia(media));
-  luliDrawerDetailTitle.textContent = item.title;
-  luliDrawerDetailMemory.textContent = item.shortMemory;
-  luliDrawerDetailLink.hidden = !item.link;
-  if (item.link) {
-    luliDrawerDetailLink.href = item.link;
-    luliDrawerDetailLink.textContent = "Open related memory ↗";
-  } else {
-    luliDrawerDetailLink.removeAttribute("href");
-  }
-  luliDrawerItemsContainer?.querySelectorAll(".luli-drawer-object").forEach((button) => {
-    button.setAttribute("aria-pressed", String(button.dataset.drawerItem === item.id));
-  });
-}
-
-if (luliDrawerItemsContainer) {
-  luliDrawerItems.filter(item => item && item.published !== false).forEach((item) => {
-    const button = document.createElement("button");
-    const label = document.createElement("span");
-    button.type = "button";
-    button.className = "luli-drawer-object";
-    button.dataset.drawerItem = item.id;
-    button.setAttribute("aria-pressed", "false");
-    button.setAttribute("aria-label", `Open memory: ${item.title}`);
-    label.className = "luli-object-label";
-    label.textContent = item.title;
-    button.append(createLuliObjectVisual(item.objectType), label);
-    button.addEventListener("click", () => renderLuliDrawerDetail(item));
-    luliDrawerItemsContainer.append(button);
-  });
-  if (luliDrawerItems[0]) renderLuliDrawerDetail(luliDrawerItems[0]);
-}
-
-function setLuliDrawerScrollLock(locked) {
-  const scrollbarWidth = Math.max(0, window.innerWidth - document.documentElement.clientWidth);
-  document.documentElement.style.setProperty("--drawer-scrollbar-width", `${locked ? scrollbarWidth : 0}px`);
-  document.body.classList.toggle("luli-drawer-open", locked);
-}
-
-function openLuliDrawer() {
-  if (!luliDrawerOverlay || luliDrawerOpen) return;
-  luliDrawerOpen = true;
-  luliDrawerPreviousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-  luliDrawerOverlay.hidden = false;
-  luliPageRegions.forEach((region) => { region.inert = true; });
-  setLuliDrawerScrollLock(true);
-  window.requestAnimationFrame(() => luliDrawerOverlay.classList.add("is-open"));
-  luliDrawerClose?.focus({ preventScroll: true });
-}
-
-function closeLuliDrawer() {
-  if (!luliDrawerOverlay || !luliDrawerOpen) return;
-  luliDrawerOpen = false;
-  luliDrawerOverlay.classList.remove("is-open");
-  setLuliDrawerScrollLock(false);
-  luliPageRegions.forEach((region) => { region.inert = false; });
-  const finishClose = () => {
-    if (!luliDrawerOpen) luliDrawerOverlay.hidden = true;
-  };
-  if (reducedMotion.matches) finishClose();
-  else window.setTimeout(finishClose, 360);
-  if (luliDrawerPreviousFocus && luliDrawerPreviousFocus.isConnected && luliDrawerPreviousFocus !== document.body) {
-    luliDrawerPreviousFocus.focus({ preventScroll: true });
-  }
-  luliDrawerPreviousFocus = null;
-}
-
-function toggleLuliDrawer() {
-  if (luliDrawerOpen) closeLuliDrawer();
-  else openLuliDrawer();
-}
-
-function isEditableTarget(target) {
-  return target instanceof Element && Boolean(target.closest("input, textarea, select, [contenteditable='true'], [contenteditable=''], [role='textbox']"));
-}
-
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && luliDrawerOpen) {
-    event.preventDefault();
-    closeLuliDrawer();
-    return;
-  }
-
-  if (event.ctrlKey || event.metaKey || event.altKey || event.isComposing || isEditableTarget(event.target)) return;
-
-  if (luliDrawerOpen && event.key === "Tab" && luliDrawer) {
-    const focusable = Array.from(luliDrawer.querySelectorAll("button:not([disabled]), a[href], video[controls], [tabindex]:not([tabindex='-1'])"));
-    if (focusable.length) {
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first.focus();
-      }
-    }
-    return;
-  }
-
-  if (!/^[a-z]$/i.test(event.key)) return;
-  const sequence = "luli";
-  const key = event.key.toLowerCase();
-  window.clearTimeout(luliSequenceTimer);
-  luliSequenceIndex = key === sequence[luliSequenceIndex] ? luliSequenceIndex + 1 : (key === sequence[0] ? 1 : 0);
-  if (luliSequenceIndex === sequence.length) {
-    luliSequenceIndex = 0;
-    toggleLuliDrawer();
-  } else if (luliSequenceIndex > 0) {
-    luliSequenceTimer = window.setTimeout(() => { luliSequenceIndex = 0; }, 1400);
-  }
-});
-
-// Unlike page chapters, Luli's Shelf is a dialog, so its navbar entry opens it.
-luliShelfNavButton?.addEventListener("click", openLuliDrawer);
-luliDrawerClose?.addEventListener("click", closeLuliDrawer);
-luliDrawerOverlay?.addEventListener("pointerdown", (event) => {
-  if (event.target === luliDrawerOverlay) closeLuliDrawer();
-});
-
-luliTouchTrigger?.addEventListener("pointerup", (event) => {
-  if (event.pointerType === "mouse") return;
-  window.clearTimeout(luliTapTimer);
-  luliTapCount += 1;
-  if (luliTapCount >= 5) {
-    luliTapCount = 0;
-    luliSuppressTriggerClick = true;
-    toggleLuliDrawer();
-    return;
-  }
-  luliTapTimer = window.setTimeout(() => { luliTapCount = 0; }, 2200);
-});
-
-luliTouchTrigger?.addEventListener("click", (event) => {
-  if (!luliSuppressTriggerClick) return;
-  event.preventDefault();
-  luliSuppressTriggerClick = false;
-});
-
